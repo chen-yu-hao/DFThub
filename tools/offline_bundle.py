@@ -33,6 +33,7 @@ for path in sorted(wheels.glob('*.whl')):
 repo = Path(__file__).resolve().parents[1]
 shutil.copytree(repo / 'deploy', root / 'deploy')
 shutil.copytree(repo / 'conda', root / 'conda')
+shutil.copytree(repo / 'examples', root / 'examples')
 shutil.copy2(repo / 'README.md', root / 'README.md')
 (root / 'platform.json').write_text(json.dumps({'python':platform.python_version(), 'system':platform.system(), 'machine':platform.machine()},indent=2)+'\n')
 sums = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(root)}' for p in sorted(root.rglob('*')) if p.is_file()]

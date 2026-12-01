@@ -170,6 +170,10 @@ jobs:
           dfthub pyscf demo --parameters Parameters      # H2 check; --original, --no-d3
           ```
 
+          ## 4. Example Databases
+
+          `examples/` holds four ready-to-upload user databases (`DARC`, `SIE4x4`, `TMB11`, `YBDE18`). In **Workspace → New job**, upload `<Name>.tgz` and `<Name>.ref`, choose the inverse weight and basis set, and submit. Sources, reference levels, licenses and checksums are listed in `examples/README.md`.
+
           See `deploy/README.md` for production deployment and configuration details, and `conda/README.md` for Conda environments.
           """
           (root / 'README.md').write_text(readme)
