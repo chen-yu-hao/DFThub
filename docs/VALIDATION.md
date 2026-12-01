@@ -1,5 +1,15 @@
 # Release validation
 
+## v0.1.3
+
+Release `v0.1.3` keeps the v0.1.1 engine unchanged:
+`dfthub-pyscf-dft==2.14.0+dfthub.e7cb7357`, built from `chen-yu-hao/pyscf`
+`DFT` commit `e7cb735789293acf461f8ebbb4ac6a08b68ba5d6`, with the same NumPy,
+SciPy and pandas pins. It adds the example user databases in `examples/`,
+which `tests/pipeline/test_examples.py` checks and which the offline bundle
+includes; see `CHANGELOG.md`. The release gate is the same workflow as for
+v0.1.2.
+
 ## v0.1.2
 
 Release `v0.1.2` keeps the v0.1.1 engine unchanged:

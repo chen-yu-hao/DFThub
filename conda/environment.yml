@@ -1,4 +1,4 @@
-name: dfthub-0.1.2
+name: dfthub-0.1.3
 channels:
   - conda-forge
 dependencies:
