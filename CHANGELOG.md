@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.1.3
+
+Same DFT engine as v0.1.1 and v0.1.2: `dfthub-pyscf-dft==2.14.0+dfthub.e7cb7357`
+(`chen-yu-hao/pyscf` `DFT` commit `e7cb7357`). NumPy, SciPy and pandas pins are
+unchanged.
 
 ### Added
 
@@ -9,6 +13,11 @@
   notes and `SHA256SUMS`, and a test that checks the archives, `.ref` files,
   geometries and checksums.
 - The offline bundle includes `examples/`.
+
+### Fixed
+
+- The Guide page's offline installation link pointed at the v0.1.1
+  deployment guide in the built frontend; it now points at v0.1.3.
 
 ## v0.1.2
 
