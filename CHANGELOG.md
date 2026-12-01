@@ -8,6 +8,7 @@
   format (`DARC`, `SIE4x4`, `TMB11`, `YBDE18`), with provenance, license
   notes and `SHA256SUMS`, and a test that checks the archives, `.ref` files,
   geometries and checksums.
+- The offline bundle includes `examples/`.
 
 ## v0.1.2
 

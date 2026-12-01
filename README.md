@@ -18,7 +18,7 @@ python3.12 --version
 curl -LO https://github.com/chen-yu-hao/DFThub/releases/download/v0.1.2/dfthub-0.1.2-linux-x86_64-cp312.tar.gz
 tar xzf dfthub-0.1.2-linux-x86_64-cp312.tar.gz
 
-# 3. Enter the bundle directory (it contains wheelhouse/, deploy/, conda/, requirements.lock)
+# 3. Enter the bundle directory (it contains wheelhouse/, deploy/, conda/, examples/, requirements.lock)
 cd dfthub-0.1.2-linux-x86_64-cp312
 
 # 4. Create a clean virtual environment and install
@@ -82,7 +82,7 @@ No prebuilt macOS arm64 engine wheel is published with v0.1.2; after creating th
 
 ## Example databases
 
-[`examples/`](examples/README.md) holds four ready-to-upload user databases in the upload-template format: one `<Name>.tgz` of `.xyz` geometries plus one `<Name>.ref` of reactions with reference energies in kcal/mol.
+[`examples/`](examples/README.md) holds four ready-to-upload user databases in the upload-template format (also included in the offline bundle): one `<Name>.tgz` of `.xyz` geometries plus one `<Name>.ref` of reactions with reference energies in kcal/mol.
 
 | Database | Content | Geometries | Reactions |
 | --- | --- | ---: | ---: |
