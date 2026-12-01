@@ -13,6 +13,10 @@ unchanged.
   notes and `SHA256SUMS`, and a test that checks the archives, `.ref` files,
   geometries and checksums.
 - The offline bundle includes `examples/`.
+- `tools/build_engine.py --source-archive`: build the engine from the
+  `pyscf-dft-e7cb7357-source.tar.gz` release asset instead of a Git checkout.
+  The archive must be a `git archive` of the pinned commit; the script checks
+  the commit recorded in it.
 
 ### Fixed
 

@@ -102,6 +102,8 @@ git clone --branch DFT https://github.com/chen-yu-hao/pyscf.git .build/pyscf
 # 也可使用 git@github.com:chen-yu-hao/pyscf.git
 git -C .build/pyscf checkout e7cb735789293acf461f8ebbb4ac6a08b68ba5d6
 python tools/build_engine.py --source .build/pyscf --output dist/engine
+# 或不用 Git 检出，直接用 Release 中的引擎源码包（固定提交的 git archive；脚本会核对其中记录的提交号）：
+#   python tools/build_engine.py --source-archive pyscf-dft-e7cb7357-source.tar.gz --source .build/pyscf --output dist/engine
 python -m build
 python tools/offline_bundle.py --engine dist/engine/dfthub_pyscf_dft-*.whl --package dist/dfthub-0.1.3-py3-none-any.whl
 ```

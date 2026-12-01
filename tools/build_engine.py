@@ -15,16 +15,37 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import zipfile
 
 COMMIT = "e7cb735789293acf461f8ebbb4ac6a08b68ba5d6"
 VERSION = "2.14.0+dfthub.e7cb7357"
 REMOTE = "https://github.com/chen-yu-hao/pyscf.git"
+SOURCE_ARCHIVE = "pyscf-dft-e7cb7357-source.tar.gz"
 
 
 def run(*args, **kwargs):
     subprocess.run(list(args), check=True, **kwargs)
+
+
+def extract_source_archive(archive, source):
+    """Unpack a `git archive` of the pinned commit, such as the release source asset.
+
+    `git archive` records the commit in the tar header; any other archive is refused.
+    """
+    if not hasattr(tarfile, 'data_filter'):
+        raise RuntimeError('Extracting the source archive needs Python 3.10.12+, 3.11.4+ or 3.12+')
+    with tarfile.open(archive) as handle:
+        if handle.pax_headers.get('comment') != COMMIT:
+            raise RuntimeError(f'{archive} is not a git archive of the pinned DFT commit {COMMIT}')
+        source.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=source.parent) as temp:
+            handle.extractall(temp, filter='data')
+            top = Path(temp) / 'pyscf-dft'
+            if not (top / 'setup.py').is_file():
+                raise RuntimeError(f'{archive} does not contain pyscf-dft/setup.py')
+            top.rename(source)
 
 
 def relabel(wheel, output, source):
@@ -95,17 +116,29 @@ def main():
     parser.add_argument('--source', type=Path, default=Path('.build/pyscf'))
     parser.add_argument('--input-wheel', type=Path)
     parser.add_argument('--output', type=Path, default=Path('dist/engine'))
+    parser.add_argument('--source-archive', type=Path,
+                        help=f'build from this `git archive` of the pinned commit (the {SOURCE_ARCHIVE} '
+                             'release asset) instead of a git checkout; it is unpacked to --source, '
+                             'which must not exist')
     args = parser.parse_args()
     source, output = args.source.resolve(), args.output.resolve()
-    if not source.exists():
-        run('git', 'clone', '--branch', 'DFT', REMOTE, str(source))
-        run('git', 'checkout', COMMIT, cwd=source)
-    actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
-    if actual != COMMIT or subprocess.check_output(['git', 'diff', 'HEAD', '--'], cwd=source):
-        raise RuntimeError('Use a clean checkout of the pinned DFT commit')
     output.mkdir(parents=True, exist_ok=True)
-    run('git', 'archive', '--format=tar.gz', '--prefix=pyscf-dft/',
-        f'--output={output / "pyscf-dft-e7cb7357-source.tar.gz"}', COMMIT, cwd=source)
+    if args.source_archive:
+        archive = args.source_archive.resolve()
+        if source.exists():
+            raise RuntimeError('--source must not exist when --source-archive is given')
+        extract_source_archive(archive, source)
+        if archive != output / SOURCE_ARCHIVE:
+            shutil.copy2(archive, output / SOURCE_ARCHIVE)
+    else:
+        if not source.exists():
+            run('git', 'clone', '--branch', 'DFT', REMOTE, str(source))
+            run('git', 'checkout', COMMIT, cwd=source)
+        actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
+        if actual != COMMIT or subprocess.check_output(['git', 'diff', 'HEAD', '--'], cwd=source):
+            raise RuntimeError('Use a clean checkout of the pinned DFT commit')
+        run('git', 'archive', '--format=tar.gz', '--prefix=pyscf-dft/',
+            f'--output={output / SOURCE_ARCHIVE}', COMMIT, cwd=source)
     if args.input_wheel:
         raise RuntimeError('The pinned engine must be rebuilt from the DFT source at the pinned commit; input wheels are disabled')
     else:
