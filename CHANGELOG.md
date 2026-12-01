@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `examples/`: four ready-to-upload user databases in the upload-template
+  format (`DARC`, `SIE4x4`, `TMB11`, `YBDE18`), with provenance, license
+  notes and `SHA256SUMS`, and a test that checks the archives, `.ref` files,
+  geometries and checksums.
+
 ## v0.1.2
 
 Same DFT engine as v0.1.1: `dfthub-pyscf-dft==2.14.0+dfthub.e7cb7357`

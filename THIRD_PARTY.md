@@ -13,5 +13,12 @@ libcint 6.2.0 (Apache-2.0), XCFun (MPL-2.0), and BLAS/OpenMP runtime licenses
 apply to their respective components. Their sources/build references are
 recorded in the engine manifest and release source assets.
 
+The `DARC`, `SIE4x4` and `YBDE18` example databases in `examples/` are adapted
+from GMTKN55 (L. Goerigk et al., Phys. Chem. Chem. Phys. 19, 32184 (2017),
+https://doi.org/10.1039/C7CP04913G) under the Creative Commons Attribution 4.0
+International License (CC BY 4.0). Geometries and reference values are
+unchanged; only the file format was converted. `examples/README.md` lists the
+changes.
+
 Swagger UI 5.18.3 is Apache-2.0 and is bundled under static/vendor/swagger,
 including its LICENSE. Frontend dependencies retain their package licenses.

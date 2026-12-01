@@ -2,3 +2,4 @@
 src/dfthub/resources/** -whitespace
 src/dfthub/pipeline/basis_data/** -whitespace
 src/dfthub/static/** -whitespace
+examples/** -whitespace

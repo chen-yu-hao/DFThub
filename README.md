@@ -80,6 +80,19 @@ dfthub doctor --strict
 
 No prebuilt macOS arm64 engine wheel is published with v0.1.2; after creating the environment from `conda/environment.yml`, build the engine from the DFT sources as described in the deployment guide. See the [Conda installation guide](conda/README.md).
 
+## Example databases
+
+[`examples/`](examples/README.md) holds four ready-to-upload user databases in the upload-template format: one `<Name>.tgz` of `.xyz` geometries plus one `<Name>.ref` of reactions with reference energies in kcal/mol.
+
+| Database | Content | Geometries | Reactions |
+| --- | --- | ---: | ---: |
+| `DARC` | Diels–Alder reaction energies | 22 | 14 |
+| `SIE4x4` | Self-interaction-error dissociation curves of H2+, He2+, (NH3)2+ and (H2O)2+ | 23 | 16 |
+| `TMB11` | Transition-metal reaction barrier heights | 22 | 11 |
+| `YBDE18` | Bond dissociation energies of ylides | 29 | 18 |
+
+In **Workspace → New job**, upload `<Name>.tgz` and `<Name>.ref`, choose the inverse weight and basis set, and submit. To use one as the optional test set of another job, rename the pair to `test_<Name>.tgz` and `test_<Name>.ref`. Sources, reference levels and checksums are listed in [examples/README.md](examples/README.md).
+
 ## Command-line tools
 
 These commands read a DFThub `Parameters` file (40 `Cx`, 9 `Cy`, 9 `Cz` and `HF%` or `HF`, matched by key name) or a raw 59-value coefficient file such as `NEW-params.txt`. They do not start the service and do not run the engine check; `params`, `export` and `g16` work without the PySCF engine.
@@ -257,8 +270,8 @@ python tools/run_tests.py
 python tools/scientific_smoke.py
 ```
 
-The regression tests cover authentication, deletion/cancellation, run status, test-set inheritance, a successful training set with a failing test set, checkpoint reuse, and the parameter tools (`Parameters` I/O, Gaussian source patching, exports and the CLI). CI validates installation, pages and a real RKS/UKS scientific smoke test on Linux x86_64 with Python 3.10/3.11/3.12; the macOS source-build path is kept in the deployment guide.
+The regression tests cover authentication, deletion/cancellation, run status, test-set inheritance, a successful training set with a failing test set, checkpoint reuse, the parameter tools (`Parameters` I/O, Gaussian source patching, exports and the CLI), and the example databases in `examples/`. CI validates installation, pages and a real RKS/UKS scientific smoke test on Linux x86_64 with Python 3.10/3.11/3.12; the macOS source-build path is kept in the deployment guide.
 
 ## License
 
-The original code and `Parameters` file in this repository are available under the MIT License; see `LICENSE` and `THIRD_PARTY.md`. Gaussian 16, ORCA and Psi4 are not distributed here and remain subject to their own licenses.
+The original code and `Parameters` file in this repository are available under the MIT License; see `LICENSE` and `THIRD_PARTY.md`. The `DARC`, `SIE4x4` and `YBDE18` example databases are adapted from GMTKN55 under CC BY 4.0; see [examples/README.md](examples/README.md). Gaussian 16, ORCA and Psi4 are not distributed here and remain subject to their own licenses.
